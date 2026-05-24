@@ -838,9 +838,24 @@ class App {
   startNewGame() {
     this.showScreen('game');
     this.lastDrawnTileId = null;
+    this.selectedTileId = null;
     this.isPlayerTurn = false;
+    hideActionButtons();
+    hideMessage();
     this.engine.initGame();
     this.render();
+  }
+
+  backToMenu() {
+    this.isPlayerTurn = false;
+    hideActionButtons();
+    hideMessage();
+    document.getElementById('result-screen').classList.remove('active');
+    this.showScreen('menu');
+  }
+
+  restartGame() {
+    this.startNewGame();
   }
 
   render() {

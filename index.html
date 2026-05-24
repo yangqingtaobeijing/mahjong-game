@@ -27,6 +27,11 @@
   <div id="game-screen" class="screen game-screen">
     <!-- 牌桌容器 -->
     <div id="mahjong-table" class="mahjong-table">
+      <!-- 顶部工具栏 -->
+      <div class="game-toolbar">
+        <button class="toolbar-btn" id="btn-back-menu-ingame" onclick="if(window.app)window.app.backToMenu()">← 主菜单</button>
+        <button class="toolbar-btn" id="btn-restart" onclick="if(window.app)window.app.restartGame()">⟳ 重新开始</button>
+      </div>
       <!-- 顶部玩家 (AI-南) -->
       <div id="player-top" class="player-zone player-zone-top">
         <div class="player-info">

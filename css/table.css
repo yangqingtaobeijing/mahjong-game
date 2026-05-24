@@ -8,6 +8,34 @@
   overflow: hidden;
 }
 
+/* 顶部工具栏 */
+.game-toolbar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 8px;
+  z-index: 50;
+}
+
+.toolbar-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #ddd;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toolbar-btn:hover {
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  border-color: rgba(255,255,255,0.4);
+}
+
 /* 毛毡纹理叠加 */
 .mahjong-table::before {
   content: '';
