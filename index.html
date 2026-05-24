@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>麻将 - 新手教学 & 单机对战</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/tiles.css">
+  <link rel="stylesheet" href="css/table.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/tutorial.css">
+</head>
+<body>
+  <!-- 主菜单 -->
+  <div id="menu-screen" class="screen menu-screen active">
+    <h1 class="menu-title">麻将</h1>
+    <p class="menu-subtitle">新手教学 & 单机对战</p>
+    <div class="menu-buttons">
+      <button class="menu-btn" id="btn-new-game" onclick="if(window.app)window.app.startNewGame()">开始游戏</button>
+      <button class="menu-btn" id="btn-tutorial" onclick="if(window.app)window.app.tutorial.start()">新手教学</button>
+      <button class="menu-btn" id="btn-rules" onclick="document.getElementById('rules-overlay').style.display='flex'">牌型说明</button>
+    </div>
+    <p id="debug-status" style="color:#888;font-size:12px;margin-top:20px;">加载中...</p>
+  </div>
+
+  <!-- 游戏画面 -->
+  <div id="game-screen" class="screen game-screen">
+    <!-- 牌桌容器 -->
+    <div id="mahjong-table" class="mahjong-table">
+      <!-- 顶部玩家 (AI-南) -->
+      <div id="player-top" class="player-zone player-zone-top">
+        <div class="player-info">
+          <span class="player-name">AI-南</span>
+          <span class="player-wind">南</span>
+        </div>
+        <div class="player-tiles" id="tiles-top"></div>
+        <div class="player-melds" id="melds-top"></div>
+        <div class="player-discards" id="discards-top"></div>
+      </div>
+
+      <!-- 左侧玩家 (AI-西) -->
+      <div id="player-left" class="player-zone player-zone-left">
+        <div class="player-info">
+          <span class="player-name">AI-西</span>
+          <span class="player-wind">西</span>
+        </div>
+        <div class="player-tiles" id="tiles-left"></div>
+        <div class="player-melds" id="melds-left"></div>
+        <div class="player-discards" id="discards-left"></div>
+      </div>
+
+      <!-- 右侧玩家 (AI-东) -->
+      <div id="player-right" class="player-zone player-zone-right">
+        <div class="player-info">
+          <span class="player-name">AI-东</span>
+          <span class="player-wind">东</span>
+        </div>
+        <div class="player-tiles" id="tiles-right"></div>
+        <div class="player-melds" id="melds-right"></div>
+        <div class="player-discards" id="discards-right"></div>
+      </div>
+
+      <!-- 中心区域 -->
+      <div class="center-area">
+        <div class="game-info" id="game-info">
+          <div class="wall-count">剩余: <span id="wall-count">0</span> 张</div>
+          <div class="turn-indicator" id="turn-indicator">等待开始...</div>
+        </div>
+        <div class="discard-pool" id="discard-pool"></div>
+      </div>
+
+      <!-- 底部玩家 (人类) -->
+      <div id="player-bottom" class="player-zone player-zone-bottom">
+        <div class="player-melds" id="melds-bottom"></div>
+        <div class="player-tiles" id="tiles-bottom"></div>
+        <div class="player-info">
+          <span class="player-name">你</span>
+          <span class="player-wind">东</span>
+        </div>
+      </div>
+
+      <!-- 操作按钮 -->
+      <div class="action-bar" id="action-bar" style="display: none;">
+        <button class="action-btn chi" id="btn-chi" style="display: none;">吃</button>
+        <button class="action-btn peng" id="btn-peng" style="display: none;">碰</button>
+        <button class="action-btn gang" id="btn-gang" style="display: none;">杠</button>
+        <button class="action-btn hu" id="btn-hu" style="display: none;">胡</button>
+        <button class="action-btn guo" id="btn-guo" style="display: none;">过</button>
+      </div>
+
+      <!-- 消息提示 -->
+      <div class="game-message" id="game-message" style="display: none;"></div>
+    </div>
+  </div>
+
+  <!-- 结算画面 -->
+  <div id="result-screen" class="screen result-screen">
+    <div class="result-content">
+      <h2 class="result-title" id="result-title"></h2>
+      <p class="result-pattern" id="result-pattern"></p>
+      <p class="result-fan" id="result-fan"></p>
+      <div id="result-hand" class="result-hand"></div>
+      <button class="btn btn-primary" id="btn-back-menu" style="margin-top: 30px;">返回主菜单</button>
+      <button class="btn btn-secondary" id="btn-play-again" style="margin-top: 12px;">再来一局</button>
+    </div>
+  </div>
+
+  <!-- 教学覆盖层 -->
+  <div id="tutorial-overlay" class="tutorial-overlay" style="display: none;">
+    <div class="tutorial-content" id="tutorial-content"></div>
+    <div class="tutorial-buttons">
+      <button class="btn btn-secondary" id="btn-tutorial-skip">跳过教学</button>
+      <button class="btn btn-primary" id="btn-tutorial-next">下一步</button>
+    </div>
+    <div class="tutorial-progress" id="tutorial-progress"></div>
+  </div>
+
+  <!-- 牌型说明覆盖层 -->
+  <div id="rules-overlay" class="rules-overlay" style="display: none;">
+    <div class="rules-content">
+      <h2>牌型说明</h2>
+      <div class="rules-section">
+        <h3>数牌</h3>
+        <div class="rules-tiles" id="rules-number-tiles"></div>
+        <p>万子（红）、条子（绿）、筒子（蓝），各1-9，每种4张，共108张</p>
+      </div>
+      <div class="rules-section">
+        <h3>字牌</h3>
+        <div class="rules-tiles" id="rules-honor-tiles"></div>
+        <p>风牌：东南西北各4张 = 16张<br>箭牌：中（红）、发（绿）、白各4张 = 12张</p>
+      </div>
+      <div class="rules-section">
+        <h3>胡牌牌型</h3>
+        <ul>
+          <li><strong>平胡</strong>（1番）：4组面子 + 1对将</li>
+          <li><strong>碰碰胡</strong>（6番）：4组刻子 + 1对将</li>
+          <li><strong>清一色</strong>（8番）：全部为同一花色数牌</li>
+          <li><strong>混一色</strong>（4番）：一种数牌 + 字牌</li>
+          <li><strong>七对</strong>（8番）：7个对子</li>
+        </ul>
+      </div>
+      <div class="rules-section">
+        <h3>基本操作</h3>
+        <ul>
+          <li><strong>吃</strong>：用手中2张牌与上家打出的牌组成顺子（仅下家可吃）</li>
+          <li><strong>碰</strong>：手中有2张相同牌，任意玩家打出第3张时可碰</li>
+          <li><strong>杠</strong>：手中有3张相同牌，任意玩家打出第4张时可杠；或摸到第4张暗杠</li>
+          <li><strong>胡</strong>：牌型满足胡牌条件时可胡</li>
+        </ul>
+      </div>
+      <button class="btn btn-primary" id="btn-close-rules">知道了</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+/* 牌桌 */
+.mahjong-table {
+  width: 100vw;
+  height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #2d7a2d 0%, #1a5c1a 50%, #0d4d0d 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 毛毡纹理叠加 */
+.mahjong-table::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+  pointer-events: none;
+}
+
+/* 桌边装饰 */
+.mahjong-table::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px solid rgba(139, 69, 19, 0.4);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+/* 玩家区域 */
+.player-zone {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-zone-bottom {
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+.player-zone-top {
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  flex-direction: column;
+  align-items: center;
+}
+
+.player-zone-left {
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  flex-direction: column;
+  align-items: center;
+}
+
+.player-zone-right {
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 玩家信息 */
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  background: rgba(0,0,0,0.4);
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.player-name {
+  color: #eee;
+  font-weight: bold;
+}
+
+.player-wind {
+  color: #e4c560;
+  font-size: 12px;
+  padding: 1px 6px;
+  border: 1px solid #e4c560;
+  border-radius: 3px;
+}
+
+.player-tiles {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  min-height: 64px;
+}
+
+/* 副露区域 */
+.player-melds {
+  display: flex;
+  gap: 8px;
+  min-height: 48px;
+  justify-content: center;
+}
+
+.meld-group {
+  display: flex;
+  gap: 1px;
+  background: rgba(0,0,0,0.2);
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+/* 弃牌区域 */
+.player-discards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  max-width: 200px;
+  min-height: 36px;
+}
+
+/* 中心区域 */
+.center-area {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  z-index: 5;
+}
+
+/* 游戏信息 */
+.game-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 8px;
+  border: 1px solid rgba(228, 197, 96, 0.3);
+}
+
+.wall-count {
+  font-size: 14px;
+  color: #aaa;
+}
+
+.wall-count span {
+  color: #e4c560;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.turn-indicator {
+  font-size: 16px;
+  color: #e4c560;
+  font-weight: bold;
+}
+
+/* 弃牌池（中心） */
+.discard-pool {
+  display: grid;
+  grid-template-columns: repeat(8, 34px);
+  gap: 2px;
+  padding: 12px;
+  background: rgba(0,0,0,0.25);
+  border-radius: 8px;
+  min-width: 280px;
+  min-height: 160px;
+  align-content: start;
+}
+
+.discard-pool .tile {
+  cursor: default;
+}
+
+.discard-pool .tile:hover {
+  transform: none;
+}
+
+/* 操作栏 */
+.action-bar {
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  padding: 10px 20px;
+  background: rgba(0,0,0,0.7);
+  border-radius: 10px;
+  border: 1px solid rgba(228, 197, 96, 0.3);
+  z-index: 20;
+}
+
+.action-btn {
+  padding: 10px 24px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 60px;
+  text-align: center;
+}
+
+.action-btn:hover {
+  transform: scale(1.1);
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+}
+
+.action-btn.chi {
+  background: linear-gradient(135deg, #4caf50, #388e3c);
+  color: white;
+}
+
+.action-btn.peng {
+  background: linear-gradient(135deg, #ff9800, #f57c00);
+  color: white;
+}
+
+.action-btn.gang {
+  background: linear-gradient(135deg, #ff5722, #e64a19);
+  color: white;
+}
+
+.action-btn.hu {
+  background: linear-gradient(135deg, #f44336, #c62828);
+  color: white;
+  animation: huPulse 1s ease-in-out infinite;
+}
+
+@keyframes huPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.4); }
+  50% { box-shadow: 0 0 20px 4px rgba(244, 67, 54, 0.4); }
+}
+
+.action-btn.guo {
+  background: linear-gradient(135deg, #757575, #616161);
+  color: white;
+}
+
+/* 游戏消息 */
+.game-message {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 16px 32px;
+  background: rgba(0,0,0,0.85);
+  color: #e4c560;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 8px;
+  border: 2px solid #e4c560;
+  z-index: 50;
+  text-align: center;
+  animation: messageAppear 0.3s ease-out;
+}
+
+@keyframes messageAppear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* 胜利高亮 */
+.tile.win-highlight {
+  animation: winGlow 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes winGlow {
+  from {
+    box-shadow: 0 0 5px #ffd700, 0 0 10px #ffd700;
+  }
+  to {
+    box-shadow: 0 0 15px #ffd700, 0 0 30px #ffd700, 0 0 45px #ffd700;
+  }
+}
+
+/* 结算手牌展示 */
+.result-hand {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 20px 0;
+  padding: 16px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 8px;
+}
+
+/* 吃牌选择弹窗 */
+.chi-select-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
+  gap: 16px;
+}
+
+.chi-select-title {
+  font-size: 20px;
+  color: #e4c560;
+  font-weight: bold;
+}
+
+.chi-options {
+  display: flex;
+  gap: 20px;
+}
+
+.chi-option {
+  display: flex;
+  gap: 2px;
+  padding: 8px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.chi-option:hover {
+  border-color: #4caf50;
+  background: rgba(76, 175, 80, 0.2);
+}

@@ -1,0 +1,205 @@
+/* 教学覆盖层 */
+.tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+/* 教学内容 */
+.tutorial-content {
+  max-width: 700px;
+  width: 100%;
+  background: #1a2332;
+  border: 2px solid #e4c560;
+  border-radius: 12px;
+  padding: 32px;
+  margin-bottom: 24px;
+  animation: slideUp 0.3s ease-out;
+}
+
+.tutorial-content h2 {
+  color: #e4c560;
+  font-size: 28px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.tutorial-content h3 {
+  color: #e4c560;
+  font-size: 20px;
+  margin: 16px 0 8px;
+}
+
+.tutorial-content p {
+  color: #ccc;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.tutorial-content .highlight {
+  color: #e4c560;
+  font-weight: bold;
+}
+
+.tutorial-content .example-tiles {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+
+.tutorial-content ul {
+  color: #ccc;
+  font-size: 15px;
+  line-height: 1.8;
+  padding-left: 20px;
+  margin-bottom: 12px;
+}
+
+.tutorial-content li {
+  margin-bottom: 4px;
+}
+
+.tutorial-content .tip {
+  background: rgba(228, 197, 96, 0.1);
+  border-left: 3px solid #e4c560;
+  padding: 10px 14px;
+  margin: 12px 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 14px;
+  color: #ddd;
+}
+
+/* 教学按钮 */
+.tutorial-buttons {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.tutorial-buttons .btn {
+  min-width: 120px;
+}
+
+/* 教学进度 */
+.tutorial-progress {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.progress-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #555;
+  transition: all 0.3s;
+}
+
+.progress-dot.active {
+  background: #e4c560;
+  transform: scale(1.3);
+}
+
+.progress-dot.completed {
+  background: #4caf50;
+}
+
+/* 教学聚光灯效果 */
+.spotlight {
+  position: fixed;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.8);
+  border-radius: 8px;
+  z-index: 999;
+  pointer-events: none;
+  transition: all 0.5s ease;
+}
+
+/* 规则说明覆盖层 */
+.rules-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.rules-content {
+  max-width: 700px;
+  width: 100%;
+  background: #1a2332;
+  border: 2px solid #e4c560;
+  border-radius: 12px;
+  padding: 32px;
+  animation: slideUp 0.3s ease-out;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.rules-content h2 {
+  color: #e4c560;
+  font-size: 28px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.rules-content h3 {
+  color: #e4c560;
+  font-size: 18px;
+  margin: 20px 0 10px;
+  border-bottom: 1px solid rgba(228, 197, 96, 0.3);
+  padding-bottom: 6px;
+}
+
+.rules-content p {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.rules-content ul {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.8;
+  padding-left: 20px;
+  margin-bottom: 12px;
+}
+
+.rules-content li {
+  margin-bottom: 6px;
+}
+
+.rules-content li strong {
+  color: #e4c560;
+}
+
+.rules-section {
+  margin-bottom: 20px;
+}
+
+.rules-tiles {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+
+.rules-content .btn {
+  display: block;
+  margin: 24px auto 0;
+  min-width: 160px;
+}
